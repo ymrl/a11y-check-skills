@@ -31,6 +31,10 @@
   "devDependencies": {
     "axe-core": "^4.10.3"
   },
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:ymrl/a11y-check-skills.git"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
