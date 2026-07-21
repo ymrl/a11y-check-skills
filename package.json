@@ -1,5 +1,5 @@
 {
-  "name": "@ymrl/a11y-check",
+  "name": "@ymrl/a11y-check-skills",
   "version": "1.0.0",
   "description": "Claude Code skills for accessibility checking against WCAG 2.2 AA — one for source code, one for live pages via Playwright MCP",
   "keywords": [
