@@ -38,9 +38,9 @@
 ## パッケージ構成
 
 ```
-@ymrl/a11y-check
+@ymrl/a11y-check-skills
 ├── package.json              # files: ["skills", "bin"], dependencies: axe-core
-├── bin/install.mjs           # npx @ymrl/a11y-check install
+├── bin/install.mjs           # npx @ymrl/a11y-check-skills install
 ├── scripts/build.mjs         # src/ → skills/ の生成
 ├── docs/
 │   ├── a11y-check-procedure.ja.md   # 原典（人間向け）
@@ -76,9 +76,9 @@ Agent Skill は「1ディレクトリで自己完結」であることが前提�
 ### インストール
 
 ```
-npx @ymrl/a11y-check install            # ./.claude/skills/ へ（プロジェクト単位）
-npx @ymrl/a11y-check install --user     # ~/.claude/skills/ へ（全プロジェクト）
-npx @ymrl/a11y-check install --force    # 既存を上書き
+npx @ymrl/a11y-check-skills install            # ./.claude/skills/ へ（プロジェクト単位）
+npx @ymrl/a11y-check-skills install --user     # ~/.claude/skills/ へ（全プロジェクト）
+npx @ymrl/a11y-check-skills install --force    # 既存を上書き
 ```
 
 `skills/` 以下をコピーするだけの単純な処理にする。バージョン確認のため、コピー先に `.a11y-check-version` を置き、再インストール時に差分を報告する。

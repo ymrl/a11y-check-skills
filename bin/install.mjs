@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // スキルを .claude/skills/ へインストールする。
-//   npx @ymrl/a11y-check install            プロジェクトの ./.claude/skills/ へ
-//   npx @ymrl/a11y-check install --user     ~/.claude/skills/ へ
-//   npx @ymrl/a11y-check install --force    既存を上書き
+//   npx @ymrl/a11y-check-skills install            プロジェクトの ./.claude/skills/ へ
+//   npx @ymrl/a11y-check-skills install --user     ~/.claude/skills/ へ
+//   npx @ymrl/a11y-check-skills install --force    既存を上書き
 
 import { cp, mkdir, readFile, writeFile, rm, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -13,11 +13,11 @@ import { fileURLToPath } from "node:url";
 const pkgRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const skillsDir = join(pkgRoot, "skills");
 
-const USAGE = `@ymrl/a11y-check — アクセシビリティチェック用スキル
+const USAGE = `@ymrl/a11y-check-skills — アクセシビリティチェック用スキル
 
 使い方:
-  npx @ymrl/a11y-check install [オプション]
-  npx @ymrl/a11y-check list
+  npx @ymrl/a11y-check-skills install [オプション]
+  npx @ymrl/a11y-check-skills list
 
 オプション:
   --user        ~/.claude/skills/ にインストールする (すべてのプロジェクトで使える)

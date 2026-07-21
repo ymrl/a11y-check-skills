@@ -1,4 +1,4 @@
-# @ymrl/a11y-check
+# @ymrl/a11y-check-skills
 
 Web アクセシビリティチェックのための Claude Code スキル。
 [人の手によるWebアクセシビリティチェックの手順](docs/a11y-check-procedure.ja.md) を
@@ -15,10 +15,10 @@ Web アクセシビリティチェックのための Claude Code スキル。
 
 ```sh
 # プロジェクトの ./.claude/skills/ へ
-npx @ymrl/a11y-check install
+npx @ymrl/a11y-check-skills install
 
 # すべてのプロジェクトで使えるよう ~/.claude/skills/ へ
-npx @ymrl/a11y-check install --user
+npx @ymrl/a11y-check-skills install --user
 ```
 
 `a11y-check-page` を使うには Playwright MCP が必要。
