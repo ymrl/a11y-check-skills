@@ -1,0 +1,41 @@
+{
+  "name": "@ymrl/a11y-check",
+  "version": "1.0.0",
+  "description": "Claude Code skills for accessibility checking against WCAG 2.2 AA — one for source code, one for live pages via Playwright MCP",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "axe-core",
+    "claude-code",
+    "agent-skill",
+    "playwright"
+  ],
+  "type": "module",
+  "license": "ISC",
+  "author": "ymrl",
+  "bin": {
+    "a11y-check": "bin/install.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "docs/a11y-check-procedure.ja.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "pnpm run build",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.3"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.1.1",
+      "onFail": "download"
+    }
+  }
+}
