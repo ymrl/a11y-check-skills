@@ -89,8 +89,10 @@ WAI-ARIA の仕様・ベストプラクティスに反するものを見つけ�
 
 ### 4. axe-core による自動チェック
 
-同梱の `assets/axe.min.js` を読み込んでページに注入し、実行する。
-**手順は `references/playwright-workflow.md` の「axe-core の実行」に従う。**
+同梱の `assets/axe.min.js` を使って axe-core を実行する。**手順は
+`references/playwright-workflow.md` の「axe-core の実行」に従う。** 初期表示や URL で再現できる
+状態は同梱の `scripts/run-axe.mjs`（Bash から実行）が確実で速い。モーダルを開いた等、状態を
+変えた画面は Playwright MCP に注入して実行する。
 
 `violations` は指摘候補、`incomplete` は自動では判定できなかった項目であり、後続の手順で
 手動確認する。特にコントラスト比の `incomplete` は手順 5 で必ず確認する。
@@ -114,7 +116,8 @@ axe-core の説明にある修正方法は、そのまま転記しない（筋�
 `references/playwright-workflow.md` の「キーボード操作の確認」に従う。
 
 `Tab` でページの末尾まで、`Shift+Tab` で冒頭まで両方向に移動し、各ステップで
-フォーカス位置とフォーカスインジケーターの視認性を確認する。
+フォーカス位置とフォーカスインジケーターの視認性を確認する。多数の要素をまとめて巡回するには
+同梱の `scripts/focus-walk.mjs`（`--reverse` で逆方向も）を使うとよい。
 
 ### 7. ズーム、文字サイズ、ウィンドウサイズの変更
 

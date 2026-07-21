@@ -128,3 +128,9 @@ test("a11y-check-page に axe-core が同梱されている", async () => {
 test("a11y-check-code にコントラスト計算スクリプトが同梱されている", async () => {
   await access(join(skillsDir, "a11y-check-code", "scripts", "contrast.mjs"));
 });
+
+test("a11y-check-page に axe 実行・フォーカス巡回スクリプトが同梱されている", async () => {
+  for (const f of ["run-axe.mjs", "focus-walk.mjs", "browser.mjs"]) {
+    await access(join(skillsDir, "a11y-check-page", "scripts", f));
+  }
+});

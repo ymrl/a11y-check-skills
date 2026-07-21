@@ -1,5 +1,6 @@
 node_modules/
 skills/
 a11y-report/
+.playwright-mcp/
 *.tgz
 .DS_Store

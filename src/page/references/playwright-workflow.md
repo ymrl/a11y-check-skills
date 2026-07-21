@@ -9,15 +9,33 @@
 （サプライチェーン攻撃の懸念があり、同梱している理由でもある）。パスはこのスキルの
 ディレクトリからの相対パスであり、作業ディレクトリからの相対パスではない。
 
+### 方法 A: 同梱スクリプト `scripts/run-axe.mjs`（推奨。初期表示・URL で再現できる状態向け）
+
+`axe.min.js` は約 570KB あり、`browser_evaluate` に一度に渡せないことが多い。初期表示や、
+URL だけで再現できる状態が対象なら、同梱のランナーを Bash から実行するのが確実。
+
+```
+node <スキルのディレクトリ>/scripts/run-axe.mjs <url> [--width 1280] [--height 900] [--out result.json]
+```
+
+- 対象タグ（`wcag2a wcag2aa wcag21a wcag21aa wcag22aa best-practice`）と出力形式は、下記の
+  スニペットと揃えてある。同梱の `assets/axe.min.js` を読み込み、CDN は使わない。
+- Playwright と Chromium は自動的に探す（同 `scripts/browser.mjs` が、Playwright MCP が
+  持ち込む `playwright-core` や `ms-playwright` キャッシュのブラウザを検出する）。見つからない
+  ときはエラーメッセージに従う。
+- `--help` で全オプションを表示できる。
+
+### 方法 B: Playwright MCP に注入（状態を変えた画面が対象のとき）
+
+モーダルを開いた・エラーを表示させたなど、**MCP でその状態を作ってからその場で axe を
+かけたい**場合は、注入して実行する。方法 A とは別ブラウザにならないため、状態を保ったまま
+検査できる。
+
 1. `assets/axe.min.js` を Read で読み、その内容を `browser_evaluate` で実行して
    ページに `axe` を定義する。ファイルが大きいため、以下のいずれかの方法を取る。
    - `browser_evaluate` に、ファイル内容を含む関数を渡して実行する
    - あるいは、`fetch` を使わずに `<script>` 要素をページに追加する方法として、
      ファイル内容を文字列として `new Function(source)()` で評価する
-
-   Playwright MCP のツールに渡せる引数のサイズには上限があるため、一度に渡せない場合は
-   Bash から Playwright を直接実行する方法に切り替えてもよい。その場合も、CDN ではなく
-   同梱の `assets/axe.min.js` を使う。
 
 2. `axe` が定義されたことを確認してから実行する。`typeof axe` で確認できる。
 
@@ -80,12 +98,29 @@ axe-core は「今その瞬間の DOM」しか見ない。以下のたびに再�
 
 ### フォーカスの巡回
 
+要素数が多いページを一気に巡回するなら、同梱スクリプトが速い。実際の `:focus-visible` 適用
+状態でフォーカスインジケーターの有無まで記録する。
+
+```
+node <スキルのディレクトリ>/scripts/focus-walk.mjs <url> [--max 60] [--out forward.json]
+node <スキルのディレクトリ>/scripts/focus-walk.mjs <url> --reverse [--out reverse.json]
+```
+
+- 各ステップの `tag` `role` `name` `selector` `tabIndex` `rect` `visible` `outline`
+  `boxShadow` `focusIndicator` を JSON で出力する。**`--reverse` で逆方向（Shift+Tab）の巡回も
+  必ず実行し、順方向と比較する。**
+- `focusIndicator` は outline か box-shadow の有無による近似。最終的な視認性はスクリーンショット
+  でも確認する（KBD-08 は「実際に見えるか」が本質）。
+- モーダルを開いた状態などは URL だけで再現できないため、下記の手順で MCP から確認する。
+
+MCP で1ステップずつ確認する場合は以下。
+
 1. ページ冒頭にフォーカスを戻す（アドレスバーからの `Tab` に相当する状態を作るため、
    `browser_evaluate` で `document.body.focus()` の後 `document.activeElement.blur()` するか、
    ページを再読み込みする）
 2. `browser_press_key` で `Tab` を押し、その都度フォーカス位置を取得する
 
-フォーカス位置の取得には以下を使う。
+フォーカス位置の取得には以下を使う（`scripts/focus-walk.mjs` が出力する項目と同じ）。
 
 ```js
 () => {
