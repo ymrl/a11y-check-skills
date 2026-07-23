@@ -93,7 +93,14 @@ pnpm run build   # src/ から skills/ を生成する
 pnpm test
 ```
 
-`skills/` はビルド生成物であり、直接編集しない。`src/` を編集する。
+`skills/` はビルド生成物であり、直接編集しない。`src/` を編集する。手元では
+`.gitignore` で追跡していないが、`v*.*.*` タグを push すると
+[`.github/workflows/build-skills.yml`](.github/workflows/build-skills.yml) がビルドして
+`skills/` を force-add し main へコミットする。これは
+[`npx skills`](https://github.com/vercel-labs/skills) のように GitHub 上のソースを直接読む
+ツールが、ビルド前の `src/` ではなく `skills/<name>/SKILL.md` を見つけられるようにするため。
+このワークフローが動くには、main への直接 push を CI に許可しておく必要がある
+（ブランチ保護をかけている場合は許可設定を確認する）。
 
 ```
 src/

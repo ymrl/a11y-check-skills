@@ -1,4 +1,7 @@
 node_modules/
+# ビルド生成物。手元では追跡しない。
+# リリースタグ (v*.*.*) の push を契機に .github/workflows/build-skills.yml が
+# force-add して main へコミットするため、GitHub 上には存在する。
 skills/
 a11y-report/
 .playwright-mcp/

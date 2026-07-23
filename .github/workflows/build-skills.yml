@@ -1,0 +1,47 @@
+name: Build skills/
+
+# v*.*.* タグを push したときに skills/ をビルドし、
+# .gitignore で無視されている skills/ を force-add して main へコミットする。
+# GitHub 上のソースを直接読む `npx skills` のようなツールが、
+# ビルド前の src/ ではなく完成した skills/ を見つけられるようにするための仕組み。
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run build
+
+      - run: pnpm test
+
+      - name: Commit built skills/ to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f skills
+          if git diff --cached --quiet; then
+            echo "skills/ に変更はありません"
+            exit 0
+          fi
+          git commit -m "chore: skills/ を ${GITHUB_REF_NAME} 用にビルド"
+          git push origin HEAD:main
