@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Playwright と Chromium を「環境に依存せず」に見つけて起動するための共通ヘルパー。
 //
-// このスキルは Playwright MCP を前提にしているが、axe.min.js のように大きすぎて
-// browser_evaluate に一度に渡せないものは、Bash から Playwright を直接動かす方が確実である
+// このスキルは Playwright MCP / Chrome DevTools MCP / playwright-cli のいずれかを前提に
+// しているが、axe.min.js のように大きすぎて browser_evaluate 等のツール呼び出しに
+// 一度に渡せないものは、Bash から Playwright を直接動かす方が確実である
 // (SKILL.md 手順4)。その際に run-axe.mjs / focus-walk.mjs から使う。
 //
 // このパッケージ自体は playwright に依存していない。実行時には以下の順で探す。
@@ -98,8 +99,8 @@ export async function getChromium() {
     "Playwright が見つかりませんでした。以下のいずれかを行ってください。\n" +
       "  - 環境変数 PLAYWRIGHT_MODULE に playwright(-core) のパスを指定する\n" +
       "  - `npm i -g playwright` などでインストールする\n" +
-      "  - あるいはこのスクリプトを使わず、Playwright MCP 側で axe を注入する\n" +
-      "    (assets/axe.min.js の内容を browser_evaluate で評価する)"
+      "  - あるいはこのスクリプトを使わず、使用中のツール側で axe を注入する\n" +
+      "    (assets/axe.min.js の内容を JS 評価操作で評価する。references/tool-adapter.md 参照)"
   );
 }
 

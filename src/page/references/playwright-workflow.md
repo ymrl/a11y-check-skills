@@ -1,7 +1,9 @@
-# Playwright MCP による確認手順
+# ブラウザ操作による確認手順
 
-ツール名は Playwright MCP のバージョンによって異なることがある。ここでは代表的な名前で
-記述しているので、実際に利用可能なツール名に読み替える。
+ここでは Playwright MCP のツール名を代表例として記述している。ツール名は Playwright MCP
+のバージョンによって異なることがあるほか、Chrome DevTools MCP や playwright-cli を
+使う場合は名前がまったく異なる。実際に利用可能なツール名に読み替える。対応表は
+`references/tool-adapter.md` にある。
 
 ## axe-core の実行
 
@@ -27,9 +29,15 @@ node <スキルのディレクトリ>/scripts/run-axe.mjs <url> [--width 1280] [
 
 ### 方法 B: Playwright MCP に注入（状態を変えた画面が対象のとき）
 
-モーダルを開いた・エラーを表示させたなど、**MCP でその状態を作ってからその場で axe を
+モーダルを開いた・エラーを表示させたなど、**その状態を作ってからその場で axe を
 かけたい**場合は、注入して実行する。方法 A とは別ブラウザにならないため、状態を保ったまま
 検査できる。
+
+**playwright-cli を使っている場合は、`run-code --filename=<script.js>` で
+`assets/axe.min.js` をファイルから読み込んで実行するほうが確実。** 開いている
+`page` に対してファイルベースで実行できるため、後述のサイズ制限を構造的に回避できる
+（`references/tool-adapter.md` 参照）。以下は Playwright MCP / Chrome DevTools MCP で
+ツール呼び出し経由に注入する場合の手順。
 
 1. `assets/axe.min.js` を Read で読み、その内容を `browser_evaluate` で実行して
    ページに `axe` を定義する。ファイルが大きいため、以下のいずれかの方法を取る。

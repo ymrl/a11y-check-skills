@@ -1,6 +1,8 @@
 # 表示変更のためのスニペット
 
-RFL-01〜05 の確認で使用する。いずれも `browser_evaluate` および `browser_resize` で行う。
+RFL-01〜05 の確認で使用する。いずれも JS 評価とビューポート変更の操作
+（Playwright MCP では `browser_evaluate` および `browser_resize`。他のツールでの名称は
+`references/tool-adapter.md` を参照）で行う。
 
 **各変更を行った後は、必ず元に戻してから次の確認に進む。** 変更が残ったまま別の観点を
 確認すると、誤った判定につながる。

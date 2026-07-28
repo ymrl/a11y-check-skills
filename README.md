@@ -9,7 +9,7 @@ Web アクセシビリティチェックのための Claude Code スキル。
 | スキル | 対象 | 必要なもの |
 | --- | --- | --- |
 | `a11y-check-code` | ソースコード（HTML / JSX / TSX / Vue / Svelte / テンプレート） | なし |
-| `a11y-check-page` | 動作している Web ページ | Playwright MCP |
+| `a11y-check-page` | 動作している Web ページ | Playwright MCP / Chrome DevTools MCP / playwright-cli のいずれか |
 
 ## インストール
 
@@ -21,10 +21,17 @@ npx @ymrl/a11y-check-skills install
 npx @ymrl/a11y-check-skills install --user
 ```
 
-`a11y-check-page` を使うには Playwright MCP が必要。
+`a11y-check-page` を使うには、以下のいずれかが必要。
 
 ```sh
+# Playwright MCP（既定・優先）
 claude mcp add playwright npx @playwright/mcp@latest
+
+# Chrome DevTools MCP（代替。Chromium 系ブラウザのみ対応）
+claude mcp add chrome-devtools npx chrome-devtools-mcp@latest
+
+# playwright-cli（代替。MCP サーバーの設定なしで Bash から使える）
+npm install -g @playwright/cli@latest
 ```
 
 ## 使い方
@@ -56,7 +63,8 @@ node scripts/contrast.mjs "#949494" "#ffffff" --size 24
                  設定画面の通知タブをチェックしてください
 ```
 
-Playwright MCP でブラウザを操作し、同梱の axe-core による自動チェック、マウス操作、
+Playwright MCP / Chrome DevTools MCP / playwright-cli のいずれかでブラウザを操作し、
+同梱の axe-core による自動チェック、マウス操作、
 キーボードのみでの操作、ズームやリフロー、アクセシビリティツリーの確認を行う。
 ログインウォールの先にある画面も、資格情報と到達手順を指示すればチェックできる。
 

@@ -1,7 +1,7 @@
 {
   "name": "@ymrl/a11y-check-skills",
   "version": "1.0.1",
-  "description": "Claude Code skills for accessibility checking against WCAG 2.2 AA — one for source code, one for live pages via Playwright MCP",
+  "description": "Claude Code skills for accessibility checking against WCAG 2.2 AA — one for source code, one for live pages via Playwright MCP, Chrome DevTools MCP, or playwright-cli",
   "keywords": [
     "accessibility",
     "a11y",
@@ -9,7 +9,8 @@
     "axe-core",
     "claude-code",
     "agent-skill",
-    "playwright"
+    "playwright",
+    "chrome-devtools-mcp"
   ],
   "type": "module",
   "license": "ISC",

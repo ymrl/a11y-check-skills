@@ -3,8 +3,9 @@
 // 実際の :focus-visible 適用状態で記録して JSON 出力する (KBD-07 フォーカス順序 /
 // KBD-08 フォーカスの可視性 / KBD-09 フォーカスの隠蔽の材料)。
 //
-// Playwright MCP でも browser_press_key + browser_evaluate で同じことはできるが、要素数が多いと
-// 1 ステップごとに往復が発生する。多数の要素をまとめて巡回したいときにこのスクリプトが有効。
+// Playwright MCP / Chrome DevTools MCP / playwright-cli でも同等の操作（キー入力 + JS 評価。
+// `references/tool-adapter.md` 参照）で同じことはできるが、要素数が多いと 1 ステップごとに
+// 往復が発生する。多数の要素をまとめて巡回したいときにこのスクリプトが有効。
 // URL だけで再現できる状態向け。モーダルを開いた状態などは MCP 側で確認する。
 //
 // 使い方:
