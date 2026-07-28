@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // 同梱の axe.min.js を使って、指定 URL のページで axe-core を実行し、結果を JSON で出力する。
 //
-// このスキルの基本は Playwright MCP でのブラウザ操作だが、axe.min.js (約 570KB) は
-// browser_evaluate に一度に渡すには大きすぎることがある。その場合の確実な代替として使う
+// このスキルの基本は Playwright MCP / Chrome DevTools MCP / playwright-cli でのブラウザ
+// 操作だが、axe.min.js (約 570KB) は browser_evaluate 等のツール呼び出しに一度に渡すには
+// 大きすぎることがある。その場合の確実な代替として使う
 // (SKILL.md 手順4 / references/playwright-workflow.md「axe-core の実行」)。
 //
 // 対象タグ・出力形式は playwright-workflow.md のスニペットと揃えてある。CDN は使わず、
@@ -19,7 +20,7 @@
 //   --out <file>       結果をファイルに書き出す (既定: 標準出力)
 //   --help             このヘルプを表示
 //
-// 状態を変えた画面 (モーダルを開いた等) を対象にしたい場合は、Playwright MCP 側でその状態を
+// 状態を変えた画面 (モーダルを開いた等) を対象にしたい場合は、使用中のツール側でその状態を
 // 作ってから axe を注入する。このスクリプトは初期表示や、URL だけで再現できる状態に向く。
 
 import { readFile, writeFile } from "node:fs/promises";

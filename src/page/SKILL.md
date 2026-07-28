@@ -1,6 +1,6 @@
 ---
 name: a11y-check-page
-description: 動作しているWebページを対象にアクセシビリティチェック（a11yチェック）を行う。Playwright MCPでブラウザを操作し、axe-coreによる自動チェック、キーボード操作、ズームやリフロー、アクセシビリティツリーの確認をWCAG 2.2レベルAAを目安に行い、重篤度付きのレポートを出力する。ログインが必要なページも、資格情報と手順を指示すればチェックできる。「このURLのアクセシビリティをチェックして」「ログインして管理画面をa11yチェックして」などで使う。Use for accessibility (a11y) audit of a live web page via browser automation against WCAG 2.2 AA.
+description: 動作しているWebページを対象にアクセシビリティチェック（a11yチェック）を行う。Playwright MCP、Chrome DevTools MCP、playwright-cliのいずれかでブラウザを操作し、axe-coreによる自動チェック、キーボード操作、ズームやリフロー、アクセシビリティツリーの確認をWCAG 2.2レベルAAを目安に行い、重篤度付きのレポートを出力する。ログインが必要なページも、資格情報と手順を指示すればチェックできる。「このURLのアクセシビリティをチェックして」「ログインして管理画面をa11yチェックして」などで使う。Use for accessibility (a11y) audit of a live web page via browser automation against WCAG 2.2 AA.
 ---
 
 # 動作しているページのアクセシビリティチェック
@@ -10,15 +10,28 @@ description: 動作しているWebページを対象にアクセシビリティ�
 
 ## 前提の確認
 
-このスキルは **Playwright MCP** を使用する。`browser_navigate` `browser_snapshot`
-`browser_click` `browser_evaluate` `browser_resize` `browser_press_key`
-`browser_take_screenshot` 相当のツールが利用できることを最初に確認する。
+このスキルはブラウザを自動操作するツールを必要とする。以下のいずれかが利用できることを
+最初に確認する。複数使える場合はこの優先順位で選ぶ（1と3は Chromium 以外のブラウザにも
+対応するため優先する。理由と操作の対応は `references/tool-adapter.md` を参照）。
 
-利用できない場合は、以下を案内してチェックを中断する。ツールなしで推測によるチェックを
-行ってはならない。
+1. **Playwright MCP** — `browser_navigate` `browser_snapshot` `browser_click`
+   `browser_evaluate` `browser_resize` `browser_press_key` `browser_take_screenshot`
+   相当のツール
+2. **Chrome DevTools MCP** — `navigate_page` `take_snapshot` `click` `evaluate_script`
+   `resize_page` `press_key` `take_screenshot` 相当のツール
+3. **playwright-cli**（Bash 経由） — `playwright-cli --version` 等で確認する
+
+以降このスキルは、Playwright MCP のツール名（`browser_navigate` など）を代表例として
+記述する。Chrome DevTools MCP や playwright-cli を使う場合は、`references/tool-adapter.md`
+の対応表に従って読み替える。
+
+いずれも利用できない場合は、以下のいずれかを案内してチェックを中断する。ツールなしで
+推測によるチェックを行ってはならない。
 
 ```
 claude mcp add playwright npx @playwright/mcp@latest
+claude mcp add chrome-devtools npx chrome-devtools-mcp@latest
+npm install -g @playwright/cli@latest   # playwright-cli を使う場合
 ```
 
 ## このチェックの限界を最初に理解する
@@ -103,7 +116,7 @@ WAI-ARIA の仕様・ベストプラクティスに反するものを見つけ�
 同梱の `assets/axe.min.js` を使って axe-core を実行する。**手順は
 `references/playwright-workflow.md` の「axe-core の実行」に従う。** 初期表示や URL で再現できる
 状態は同梱の `scripts/run-axe.mjs`（Bash から実行）が確実で速い。モーダルを開いた等、状態を
-変えた画面は Playwright MCP に注入して実行する。
+変えた画面は、使用中のツールに注入して実行する。
 
 `violations` は指摘候補、`incomplete` は自動では判定できなかった項目であり、後続の手順で
 手動確認する。特にコントラスト比の `incomplete` は手順 5 で必ず確認する。

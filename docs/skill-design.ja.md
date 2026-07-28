@@ -9,7 +9,7 @@
 | スキル | 対象 | 主な道具 |
 | --- | --- | --- |
 | `a11y-check-code` | ソースコード（HTML / JSX / TSX / Vue / テンプレート等） | Read / Grep / Glob、import 追跡、同梱スクリプト |
-| `a11y-check-page` | 動作している Web ページ | Playwright MCP、同梱の axe-core |
+| `a11y-check-page` | 動作している Web ページ | Playwright MCP / Chrome DevTools MCP / playwright-cli のいずれか、同梱の axe-core |
 
 分ける理由は、**利用者の立場と、判定できる観点の範囲が根本的に違う**ため。
 
@@ -186,7 +186,15 @@ SC1.2.2〜1.2.5 キャプション・音声解説の内容の妥当性 / SC2.3.1
 
 ### 前提
 
-Playwright MCP が利用可能かを最初に確認し、無ければ導入方法を案内して中断する。axe-core はスキル同梱の `assets/axe.min.js` を Read して `browser_evaluate` でソースごと注入する。
+ブラウザ自動操作ツールとして、Playwright MCP / Chrome DevTools MCP / playwright-cli
+（Bash 経由）のいずれかが利用可能かを最初に確認する。Playwright MCP と playwright-cli は
+Chromium 以外のブラウザにも対応するため、Chrome DevTools MCP より優先する。playwright-cli
+は MCP サーバーの設定が不要なため、MCP が使えない環境での代替手段になる。いずれも
+無ければ導入方法を案内して中断する。操作の対応関係は `references/tool-adapter.md` に
+まとめる。axe-core はスキル同梱の `assets/axe.min.js` を Read して、選んだツールの
+JS 評価操作（`browser_evaluate` 相当）でソースごと注入する。playwright-cli では
+`run-code --filename=` でファイルベースに実行するほうが、状態を保ったままサイズ制限を
+回避できる。
 
 ### 手順
 
@@ -284,6 +292,7 @@ Playwright MCP が利用可能かを最初に確認し、無ければ導入方�
 | 重篤度と報告形式 | `src/shared/severity.md`, `src/shared/report-format.md` |
 | ソースコード用スキル | `src/code/` |
 | 実ページ用スキル | `src/page/` |
+| ブラウザ操作ツールの対応表（Playwright MCP / Chrome DevTools MCP / playwright-cli） | `src/page/references/tool-adapter.md` |
 | ビルド（`src/` → `skills/`） | `scripts/build.mjs` |
 | インストーラ | `bin/install.mjs` |
 | 検証 | `test/` |

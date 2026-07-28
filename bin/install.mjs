@@ -29,7 +29,7 @@ const USAGE = `@ymrl/a11y-check-skills — アクセシビリティチェック�
 インストールされるスキル:
   a11y-check-code   ソースコードを対象にしたアクセシビリティチェック
   a11y-check-page   動作しているページを対象にしたアクセシビリティチェック
-                    (Playwright MCP が必要)
+                    (Playwright MCP / Chrome DevTools MCP / playwright-cli のいずれかが必要)
 `;
 
 async function readVersion() {
@@ -103,8 +103,10 @@ async function install(argv) {
   process.stdout.write(
     `\n${names.length} 個のスキルをインストールしました。\n` +
       `Claude Code で /${names[0]} のように呼び出せます。\n` +
-      `a11y-check-page には Playwright MCP が必要です:\n` +
-      `  claude mcp add playwright npx @playwright/mcp@latest\n`
+      `a11y-check-page には以下のいずれかが必要です:\n` +
+      `  claude mcp add playwright npx @playwright/mcp@latest\n` +
+      `  claude mcp add chrome-devtools npx chrome-devtools-mcp@latest\n` +
+      `  npm install -g @playwright/cli@latest\n`
   );
   return 0;
 }
